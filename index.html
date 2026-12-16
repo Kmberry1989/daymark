@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="A little progress, every day. A simple personal task board." />
+    <title>Daymark — A little progress, every day</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Daymark home">daymark</a>
+      <p class="task-count" id="task-count" aria-live="polite">0 tasks</p>
+    </header>
+
+    <main class="workspace">
+      <section class="task-board" aria-labelledby="page-title">
+        <div class="intro">
+          <h1 id="page-title">A little progress, every day.</h1>
+          <p>Keep the next things moving.</p>
+        </div>
+
+        <form class="add-form" id="add-form">
+          <label class="visually-hidden" for="task-input">What needs doing?</label>
+          <input id="task-input" name="task" type="text" maxlength="180" placeholder="What needs doing?" autocomplete="off" required />
+          <button class="add-button" type="submit">Add task</button>
+        </form>
+        <p class="form-error" id="form-error" role="status" hidden></p>
+
+        <nav class="filters" aria-label="Filter tasks">
+          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </nav>
+
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-title">Nothing here yet</p>
+          <p>Add a task to get started.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
