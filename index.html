@@ -29,6 +29,24 @@
         </form>
         <p class="form-error" id="form-error" role="status" hidden></p>
 
+        <section class="progress-section" aria-label="Task progress">
+          <div class="progress-heading">
+            <span class="progress-label">Progress</span>
+            <span class="progress-copy" id="progress-copy" aria-live="polite">0 of 0 complete</span>
+          </div>
+          <div class="progress-track" id="progress-bar" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="No tasks yet">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+        </section>
+
+        <details class="achievements">
+          <summary>
+            <span>Achievements</span>
+            <span class="achievement-count" id="achievement-count">0 of 3 unlocked</span>
+          </summary>
+          <ul class="achievement-list" id="achievement-list" aria-label="Task achievements"></ul>
+        </details>
+
         <nav class="filters" aria-label="Filter tasks">
           <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
@@ -42,5 +60,10 @@
         </div>
       </section>
     </main>
+
+    <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
+      <span id="undo-message"></span>
+      <button class="undo-button" id="undo-button" type="button">Undo</button>
+    </div>
   </body>
 </html>

@@ -1,6 +1,8 @@
 # Daymark
 
-A small personal task board built with plain HTML, CSS, and JavaScript. Tasks are saved in the browser's local storage.
+A small personal task board built with plain HTML, CSS, and JavaScript. Tasks and achievement progress are saved in the browser's local storage.
+
+Add and complete tasks, edit titles inline, undo recent deletions, track completion progress, and unlock milestones as you go.
 
 ## Run locally
 
