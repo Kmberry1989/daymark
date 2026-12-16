@@ -23,9 +23,25 @@
         </div>
 
         <form class="add-form" id="add-form">
-          <label class="visually-hidden" for="task-input">What needs doing?</label>
-          <input id="task-input" name="task" type="text" maxlength="180" placeholder="What needs doing?" autocomplete="off" required />
-          <button class="add-button" type="submit">Add task</button>
+          <div class="add-main">
+            <label class="visually-hidden" for="task-input">What needs doing?</label>
+            <input id="task-input" name="task" type="text" maxlength="180" placeholder="What needs doing?" autocomplete="off" required />
+            <button class="add-button" type="submit">Add task</button>
+          </div>
+          <div class="add-options">
+            <label class="compact-field" for="task-due">
+              <span>Due date</span>
+              <input id="task-due" name="dueDate" type="date" />
+            </label>
+            <label class="compact-field" for="task-priority">
+              <span>Priority</span>
+              <select id="task-priority" name="priority">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+          </div>
         </form>
         <p class="form-error" id="form-error" role="status" hidden></p>
 

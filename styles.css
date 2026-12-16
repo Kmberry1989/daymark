@@ -77,11 +77,16 @@ h1 {
 }
 
 .add-form {
+  display: grid;
+  gap: 10px;
+}
+
+.add-main {
   display: flex;
   gap: 12px;
 }
 
-.add-form input {
+.add-main input {
   min-width: 0;
   flex: 1;
   height: 52px;
@@ -95,8 +100,31 @@ h1 {
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.add-form input::placeholder { color: #777e89; opacity: 1; }
-.add-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(20 99 233 / 14%); }
+.add-main input::placeholder { color: #777e89; opacity: 1; }
+.add-main input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(20 99 233 / 14%); }
+
+.add-options { display: flex; align-items: center; gap: 18px; }
+
+.compact-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.compact-field input, .compact-field select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.compact-field input { width: 142px; }
+.compact-field select { min-width: 96px; }
 
 .add-button {
   min-width: 128px;
@@ -286,6 +314,18 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.task-copy { min-width: 0; flex: 1; }
+.task-copy .task-title { display: block; }
+
+.task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; }
+.due-tag, .priority-tag { font-size: 11px; line-height: 1.35; }
+.due-tag { color: var(--muted); }
+.due-tag.is-today { color: #8a5a00; }
+.due-tag.is-overdue { color: #b42318; }
+.priority-tag { color: #707783; }
+.priority-tag.priority-high { color: #b42318; }
+.priority-tag.priority-low { color: #737985; }
+
 .task-row.is-complete .task-title { color: #858b95; text-decoration: line-through; }
 
 .task-actions { display: flex; align-items: center; gap: 2px; }
@@ -306,7 +346,7 @@ h1 {
 .edit-button { opacity: 0; }
 .task-row:hover .edit-button, .task-row:focus-within .edit-button { opacity: 1; }
 
-.edit-form { min-width: 0; flex: 1; display: flex; align-items: center; gap: 5px; }
+.edit-form { min-width: 0; flex: 1; display: grid; gap: 7px; padding: 8px 0; }
 
 .edit-input {
   min-width: 0;
@@ -323,6 +363,29 @@ h1 {
 
 .edit-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(20 99 233 / 12%); }
 .save-edit-button { color: var(--accent); }
+
+.edit-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+
+.edit-field {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.edit-field input, .edit-field select {
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.edit-due-input { width: 132px; }
+.edit-priority-select { min-width: 82px; }
 
 .delete-button {
   width: 34px;
@@ -401,9 +464,13 @@ h1 {
   .intro { margin-bottom: 32px; }
   h1 { max-width: 440px; font-size: clamp(34px, 9vw, 42px); }
   .intro p { margin-top: 10px; font-size: 17px; }
-  .add-form { gap: 8px; }
-  .add-form input { height: 48px; padding: 0 12px; font-size: 15px; }
+  .add-form { gap: 10px; }
+  .add-main { gap: 8px; }
+  .add-main input { height: 48px; padding: 0 12px; font-size: 15px; }
   .add-button { min-width: auto; height: 48px; padding: 0 14px; font-size: 14px; }
+  .add-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .compact-field { display: grid; gap: 4px; }
+  .compact-field input, .compact-field select { width: 100%; min-width: 0; }
   .filters { min-height: 54px; gap: 24px; margin-top: 18px; }
   .filter-button { font-size: 14px; }
   .task-row { min-height: 64px; gap: 13px; }
@@ -411,6 +478,9 @@ h1 {
   .edit-button, .delete-button { opacity: 1; }
   .edit-form { gap: 3px; }
   .edit-input { font-size: 14px; }
+  .edit-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .edit-field { display: grid; gap: 3px; }
+  .edit-field input, .edit-field select { width: 100%; min-width: 0; }
   .row-action { padding: 0 5px; font-size: 11px; }
   .achievement-copy { display: grid; gap: 1px; }
   .achievement-description { font-size: 11px; }

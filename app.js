@@ -11,6 +11,8 @@
 
   const form = document.querySelector("#add-form");
   const input = document.querySelector("#task-input");
+  const dueInput = document.querySelector("#task-due");
+  const priorityInput = document.querySelector("#task-priority");
   const list = document.querySelector("#task-list");
   const count = document.querySelector("#task-count");
   const emptyState = document.querySelector("#empty-state");
@@ -35,7 +37,19 @@
     if (!Array.isArray(value)) return [];
     return value
       .filter((task) => task && typeof task.id === "string" && typeof task.title === "string" && typeof task.completed === "boolean")
-      .map((task) => ({ ...task, everCompleted: task.everCompleted === true || task.completed }));
+      .map((task) => ({
+        ...task,
+        dueDate: isValidDate(task.dueDate) ? task.dueDate : "",
+        priority: ["low", "normal", "high"].includes(task.priority) ? task.priority : "normal",
+        everCompleted: task.everCompleted === true || task.completed,
+      }));
+  }
+
+  function isValidDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
   }
 
   function readData() {
@@ -69,6 +83,38 @@
     if (activeFilter === "active") return tasks.filter((task) => !task.completed);
     if (activeFilter === "completed") return tasks.filter((task) => task.completed);
     return tasks;
+  }
+
+  function formatDueDate(value) {
+    if (!value) return "";
+    const [year, month, day] = value.split("-").map(Number);
+    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(year, month - 1, day));
+  }
+
+  function getLocalDate() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+
+  function createTaskMeta(task) {
+    const meta = document.createElement("div");
+    meta.className = "task-meta";
+
+    const due = task.dueDate ? formatDueDate(task.dueDate) : "";
+    if (due) {
+      const dueTag = document.createElement("span");
+      const overdue = !task.completed && task.dueDate < getLocalDate();
+      const today = !task.completed && task.dueDate === getLocalDate();
+      dueTag.className = `due-tag${overdue ? " is-overdue" : today ? " is-today" : ""}`;
+      dueTag.textContent = overdue ? `Overdue · ${due}` : today ? "Due today" : `Due ${due}`;
+      meta.append(dueTag);
+    }
+
+    const priority = document.createElement("span");
+    priority.className = `priority-tag priority-${task.priority}`;
+    priority.textContent = `${task.priority[0].toUpperCase()}${task.priority.slice(1)} priority`;
+    meta.append(priority);
+    return meta;
   }
 
   function setFilter(filter) {
@@ -164,6 +210,34 @@
         editInput.required = true;
         editInput.setAttribute("aria-label", `Edit task: ${task.title}`);
 
+        const editControls = document.createElement("div");
+        editControls.className = "edit-controls";
+
+        const dueLabel = document.createElement("label");
+        dueLabel.className = "edit-field";
+        dueLabel.append(document.createTextNode("Due"));
+        const editDue = document.createElement("input");
+        editDue.className = "edit-due-input";
+        editDue.type = "date";
+        editDue.value = task.dueDate;
+        editDue.setAttribute("aria-label", `Due date for ${task.title}`);
+        dueLabel.append(editDue);
+
+        const priorityLabel = document.createElement("label");
+        priorityLabel.className = "edit-field";
+        priorityLabel.append(document.createTextNode("Priority"));
+        const editPriority = document.createElement("select");
+        editPriority.className = "edit-priority-select";
+        editPriority.setAttribute("aria-label", `Priority for ${task.title}`);
+        [["normal", "Normal"], ["high", "High"], ["low", "Low"]].forEach(([value, label]) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          editPriority.append(option);
+        });
+        editPriority.value = task.priority;
+        priorityLabel.append(editPriority);
+
         const saveButton = document.createElement("button");
         saveButton.className = "row-action save-edit-button";
         saveButton.type = "submit";
@@ -187,18 +261,24 @@
             return;
           }
           task.title = nextTitle;
+          task.dueDate = editDue.value;
+          task.priority = editPriority.value;
           editingTaskId = null;
           saveData();
           render();
           focusEditButton(task.id);
         });
 
-        editForm.append(editInput, saveButton, cancelButton);
+        editControls.append(dueLabel, priorityLabel, saveButton, cancelButton);
+        editForm.append(editInput, editControls);
         row.append(editForm);
       } else {
+        const copy = document.createElement("div");
+        copy.className = "task-copy";
         const title = document.createElement("span");
         title.className = "task-title";
         title.textContent = task.title;
+        copy.append(title, createTaskMeta(task));
 
         const actions = document.createElement("div");
         actions.className = "task-actions";
@@ -225,7 +305,7 @@
         remove.addEventListener("click", () => deleteTask(task));
 
         actions.append(edit, remove);
-        row.append(title, actions);
+        row.append(copy, actions);
       }
 
       list.append(row);
@@ -300,9 +380,18 @@
       return;
     }
 
-    tasks.unshift({ id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`, title, completed: false, everCompleted: false });
+    tasks.unshift({
+      id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      title,
+      completed: false,
+      everCompleted: false,
+      dueDate: dueInput.value,
+      priority: priorityInput.value,
+    });
     saveData();
     input.value = "";
+    dueInput.value = "";
+    priorityInput.value = "normal";
     setFilter("all");
     render();
     input.focus();
